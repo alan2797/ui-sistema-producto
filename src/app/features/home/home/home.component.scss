@@ -1,0 +1,26 @@
+.container-home {
+  padding: 50px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Pantallas grandes (ej. >= 1200px) */
+@media (min-width: 1200px) {
+  .container-home {
+    max-width: 70%;
+  }
+}
+
+/* Tablet (ejemplo: <= 768px) */
+@media (max-width: 768px) {
+  .container-home {
+    padding: 20px;
+  }
+}
+
+/* Celular (ejemplo: <= 480px) */
+@media (max-width: 480px) {
+  .container-home {
+    padding: 12px;
+  }
+}

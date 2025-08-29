@@ -1,0 +1,40 @@
+<app-breadcrumbs [breadcrumbs]="breadcrumbs"></app-breadcrumbs>
+<app-title-bar [title]="title">
+<a *appHasRole="['ADMIN']" mat-flat-button color="primary" [routerLink]="pageRoute.PRODUCT.CREATE">
+    Nuevo
+</a>
+</app-title-bar>
+
+<app-data-table
+  [showSearcher]="true"
+  [rows]="products"
+  [columns]="productsColumns"
+  (refresh)="refresh()"
+  [total]="total"
+  [pageSize]="limit"
+  (pageChange)="onPageChange($event)"
+  [loadingPagination]="products ? false : true"
+>
+  <ng-template customColumn="status" let-value="value">
+    <div [class]="value.status == 'A' ? 'chip-estado' : 'chip-estado-warn'" >
+        {{value.status == 'A' ? 'Activo' : 'Inactivo'}}
+    </div>
+  </ng-template>
+   <ng-template customColumn="type" let-value="value">
+    {{value.type == 'P' ? 'Producto' : 'Servicio'}}
+  </ng-template>
+  <ng-template customColumn="category" let-value="value">
+    <mat-chip [color]="'primary'"> {{value.category}}</mat-chip>
+  </ng-template>
+  <ng-template customColumn="actions" let-value="value">
+    <button matTooltip="Ver" matTooltipPosition="above" *appHasRole="['ADMIN', 'USER']" mat-icon-button (click)="goView(value)">
+      <mat-icon>visibility</mat-icon>
+    </button>
+    <button matTooltip="Editar" matTooltipPosition="above"  *appHasRole="['ADMIN']" mat-icon-button (click)="goEdit(value)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button matTooltip="Eliminar" matTooltipPosition="above"  *appHasRole="['ADMIN']" mat-icon-button (click)="showDialogConfirm(value)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </ng-template>
+</app-data-table>
